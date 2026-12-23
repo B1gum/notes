@@ -1,2 +1,0 @@
-COMPLETE
-Output generation finished. Review property decisions and quality_flags.csv; completion does not imply scientific approval.
