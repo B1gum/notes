@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foam-analysis"
+version = "0.2.18"
+description = "Reproducible tensile analysis of MTS TestSuite projects for the foam-core thermoforming study"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", "h5py>=3.11"]
+
+[project.scripts]
+foam = "foam_analysis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

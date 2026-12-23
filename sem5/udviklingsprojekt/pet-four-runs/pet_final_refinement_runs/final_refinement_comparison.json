@@ -1,0 +1,154 @@
+{
+  "absolute_floor_mm": 0.1,
+  "both_temperature_targets_met": true,
+  "checks": [
+    {
+      "difference_mm": 0.5478277355224179,
+      "mode": "scalar_change",
+      "quantity": "max_mm",
+      "tolerance_mm": 6.15265129698141,
+      "within": true
+    },
+    {
+      "difference_mm": 0.11936632517097934,
+      "mode": "scalar_change",
+      "quantity": "rms_mm",
+      "tolerance_mm": 2.492786988539235,
+      "within": true
+    },
+    {
+      "difference_mm": 0.8660532388764324,
+      "mode": "field_difference",
+      "quantity": "max_mm",
+      "tolerance_mm": 6.15265129698141,
+      "within": true
+    },
+    {
+      "difference_mm": 0.42341028091583865,
+      "mode": "field_difference",
+      "quantity": "rms_mm",
+      "tolerance_mm": 2.492786988539235,
+      "within": true
+    }
+  ],
+  "field_difference": {
+    "max_mm": 0.8660532388764324,
+    "peak_x_m": 1.0200285911560059,
+    "peak_y_m": -0.4702225923538208,
+    "rms_mm": 0.42341028091583865,
+    "signed_peak_mm": -0.8660532388764324
+  },
+  "full_comparison": {
+    "checks": [
+      {
+        "difference_mm": 2.356813800326691,
+        "mode": "scalar_change",
+        "quantity": "max_mm",
+        "tolerance_mm": 6.15265129698141,
+        "within": true
+      },
+      {
+        "difference_mm": 0.4080609322114981,
+        "mode": "scalar_change",
+        "quantity": "rms_mm",
+        "tolerance_mm": 2.492786988539235,
+        "within": true
+      },
+      {
+        "difference_mm": 3.6579523104771994,
+        "mode": "field_difference",
+        "quantity": "max_mm",
+        "tolerance_mm": 6.15265129698141,
+        "within": true
+      },
+      {
+        "difference_mm": 1.97818134723837,
+        "mode": "field_difference",
+        "quantity": "rms_mm",
+        "tolerance_mm": 2.492786988539235,
+        "within": true
+      }
+    ],
+    "directory": "/home/au761714/kwfe-prime/PET_R002_form60_hold300_cte80/pet_mesh2400_stab0p2_runs/PET_R002_full_215375",
+    "field_difference": {
+      "max_mm": 3.6579523104771994,
+      "peak_x_m": -1.0021333694458008,
+      "peak_y_m": -0.4787355,
+      "rms_mm": 1.97818134723837,
+      "signed_peak_mm": -3.6579523104771994
+    },
+    "same_window_metrics": {
+      "max_mm": 125.40983973995488,
+      "peak_x_m": 1.0274,
+      "peak_y_m": 0.048227958381175995,
+      "rms_mm": 50.26380070299619,
+      "signed_peak_mm": -125.40983973995488
+    }
+  },
+  "mesh_override": {
+    "after": {
+      "die_seed": 0.03,
+      "n_sheet": 84,
+      "n_tpts": 9
+    },
+    "before": {
+      "die_seed": 0.03,
+      "n_sheet": 50,
+      "n_tpts": 9
+    },
+    "build_mode": "fine"
+  },
+  "numerical_controls": {
+    "STAB_FREE": 0.2,
+    "T_DEMOULD": 0.01,
+    "T_FREE": 2400.0,
+    "separated_steps": [
+      "DEMOULD",
+      "FREECOOL",
+      "SETTLE"
+    ],
+    "sequence": [
+      "SEAT",
+      "HOLD",
+      "RELEASE",
+      "DEMOULD",
+      "FREECOOL",
+      "SETTLE"
+    ]
+  },
+  "reference": "/home/au761714/kwfe-prime/PET_R002_form60_hold300_cte80/pet_mesh2400_stab0p2_runs/PET_R002_fine_215376",
+  "refined": "/home/au761714/kwfe-prime/PET_R002_form60_hold300_cte80/pet_final_refinement_runs/PET_R002_finer_215486",
+  "relative_tolerance": 0.05,
+  "same_window_metrics": {
+    "fine": {
+      "max_mm": 123.6008536751506,
+      "peak_x_m": 1.0274,
+      "peak_y_m": 0.03045976348221302,
+      "rms_mm": 49.975106095955674,
+      "signed_peak_mm": -123.6008536751506
+    },
+    "finer": {
+      "max_mm": 123.05302593962818,
+      "peak_x_m": 1.0274,
+      "peak_y_m": 0.03617096692323685,
+      "rms_mm": 49.855739770784695,
+      "signed_peak_mm": -123.05302593962818
+    }
+  },
+  "settings": {
+    "CP": 2450.0,
+    "CTE": 8e-05,
+    "FRICTION": 0.2,
+    "H_AIR": 10.0,
+    "K_TH": 0.032,
+    "PVAL": 50000.0,
+    "RHO": 80.0,
+    "T_AIR": 23.0,
+    "T_BLANKET": 0.02,
+    "T_DIE": 23.0,
+    "T_FORM": 60.0,
+    "T_FREE": 2400.0,
+    "T_HOLD": 300.0,
+    "T_SHEET0": 150.0
+  }
+}

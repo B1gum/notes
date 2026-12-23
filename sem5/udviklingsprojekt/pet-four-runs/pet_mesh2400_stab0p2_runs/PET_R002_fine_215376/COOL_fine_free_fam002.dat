@@ -1,0 +1,1276 @@
+1
+
+   Abaqus 2025.HF11                                  Date 12-Dec-2026   Time 00:21:43
+   For use by AARHUS under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes Americas Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine s07n01.prime.net 
+                          you are authorized to run
+                          Abaqus/Standard until 13-Mar-2027
+
+                          Your site id is: R1132103661920 
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/locations/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                    Abaqus 2025.HF11                     * 
+                *                                                         * 
+                *       BUILD ID: 2026_12_04-11.53.39 RELr427 199644      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2025.HF11 manuals                       * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *import, update=NO
+  *importnset
+  *importelset
+
+  Library number         1
+  Job name:
+         /home/au761714/kwfe-prime/PET_R002_form60_hold300_cte80/pet_mesh
+         2400_stab0p2_runs/PET_R002_fine_215376/FORM_fine_free_fam002    
+
+     Element and node information will be imported at
+         Step                    1         Step time         0.600000E+02
+         and last available increment of the specified Abaqus/Explicit analysis.
+
+     The element state is to be imported.
+
+     The imported configuration will not be updated.
+
+     Elements in the following element sets are to be imported:
+         ASSEMBLY_BLANKETINSTANCE_SHEET                                                  
+  *Node
+  *Element, type=S4RT
+  *Nset, nset=ASSEMBLY_DIEINSTANCE_DIE-REFPT_
+  *Nset, nset=ASSEMBLY_DIEINSTANCE_DIEFACES
+  *Elset, elset=ASSEMBLY_DIEINSTANCE_DIEFACES
+  *Nset, nset=ASSEMBLY_AXISX
+  *Nset, nset=ASSEMBLY_AXISY
+  *Nset, nset=ASSEMBLY_DIE-ALL
+  *Nset, nset=ASSEMBLY_FACES-DIE
+  *Nset, nset=ASSEMBLY_RP-DIE
+  *Elset, elset=ASSEMBLY_DIE-ALL
+  *Elset, elset=ASSEMBLY_FACES-DIE
+  *Elset, elset=ASSEMBLY__DIE-SURFACE_SNEG
+  *Elset, elset=ASSEMBLY__SHEET-DOWN_SNEG
+  *Elset, elset=ASSEMBLY__SHEET-UP_SPOS
+  *Heading
+  *coupledtemperature-displacement, creep=NONE, deltmx=1000, stabilize=0.0002, allsdtol=0.05, continue=NO
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.0002, allsdtol=0.05, continue=NO
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+  *coupledtemperature-displacement, creep=NONE, deltmx=10
+  *material, name=DIE-MATERIAL
+  *material, name=FOAM
+
+ ***WARNING: MATERIAL/BEHAVIOR FOAM HAS BEEN REDEFINED IN THE CURRENT ANALYSIS. 
+             CARE MUST BE TAKEN TO ENSURE THAT A CONSISTENT STATE CAN BE 
+             MAINTAINED DURING THE IMPORT PROCEDURE.
+  *material, name=DIE-MATERIAL
+  *conductivity
+  *density
+  *elastic
+  *specificheat
+
+ ***WARNING: THE ABSOLUTE ZERO TEMPERATURE HAS NOT BEEN SPECIFIED FOR COMPUTING 
+             INTERNAL THERMAL ENERGY USING THE ABSOLUTE ZERO PARAMETER ON THE 
+             *PHYSICAL CONSTANTS OPTION. A DEFAULT VALUE OF 0.0000 WILL BE 
+             ASSUMED.
+  *material, name=FOAM
+  *conductivity
+  *damping, alpha=20
+  *density
+  *elastic
+  *expansion, zero=150
+  *plastic
+  *specificheat
+  *initialconditions, type=TEMPERATURE
+  *shellsection, elset=ASSEMBLY_DIEINSTANCE_DIEFACES, material=DIE-MATERIAL
+  *shellsection, elset=ASSEMBLY_DIEINSTANCE_DIEFACES, material=DIE-MATERIAL
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *contactcontrols, main=ASSEMBLY_DIE-SURFACE, reset, secondary=ASSEMBLY_SHEET-DOWN
+  *contactcontrols, main=ASSEMBLY_DIE-SURFACE, secondary=ASSEMBLY_SHEET-DOWN, stabilize=1
+  *contactpair, interaction=INTPROP-1, type=SURFACETOSURFACE, nothickness, adjust=0.002
+  *surface, type=ELEMENT, name=ASSEMBLY_DIE-SURFACE
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-DOWN
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-UP
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *contactpair, interaction=INTPROP-1, type=SURFACETOSURFACE, nothickness, adjust=0.002
+  *surface, type=ELEMENT, name=ASSEMBLY_DIE-SURFACE
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-DOWN
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-UP
+  *surface, type=ELEMENT, name=ASSEMBLY_DIE-SURFACE
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-DOWN
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-UP
+  *contactpair, interaction=INTPROP-1, type=SURFACETOSURFACE, nothickness, adjust=0.002
+
+ ***NOTE: THE ROTATIONAL DEGREES OF FREEDOM OF THE NODES THAT CONSTITUTE THE 
+          SURFACES WILL NOT BE CONSTRAINED BETWEEN THE SECONDARY AND MAIN PAIR 
+          (ASSEMBLY_SHEET-DOWN, ASSEMBLY_DIE-SURFACE).
+  *surfaceinteraction, name=INTPROP-1
+  *surfacebehavior, penalty
+  *contactpair, interaction=INTPROP-1, type=SURFACETOSURFACE, nothickness, adjust=0.002
+
+ ***NOTE: THE ROTATIONAL DEGREES OF FREEDOM OF THE NODES THAT CONSTITUTE THE 
+          SURFACES WILL NOT BE CONSTRAINED BETWEEN THE SECONDARY AND MAIN PAIR 
+          (ASSEMBLY_SHEET-DOWN, ASSEMBLY_DIE-SURFACE).
+  *contactpair, interaction=INTPROP-1, type=SURFACETOSURFACE, nothickness, adjust=0.002
+
+ ***NOTE: THE ROTATIONAL DEGREES OF FREEDOM OF THE NODES THAT CONSTITUTE THE 
+          SURFACES WILL NOT BE CONSTRAINED BETWEEN THE SECONDARY AND MAIN PAIR 
+          (ASSEMBLY_SHEET-DOWN, ASSEMBLY_DIE-SURFACE).
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *surfaceinteraction, name=INTPROP-1
+  *friction, sliptolerance=0.005
+  *surfacebehavior, penalty
+  *gapconductance
+  *initialconditions, type=TEMPERATURE
+  *surfaceinteraction, name=INTPROP-1
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *boundary
+  *boundary, fixed
+  *boundary
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW, fixed
+  *boundary, op=NEW, fixed
+  *boundary, fixed
+  *boundary, fixed
+  *boundary, fixed
+  *boundary
+  *boundary, fixed
+  *boundary
+  *contactpair, interaction=INTPROP-1, type=SURFACETOSURFACE, nothickness, adjust=0.002
+
+ ***NOTE: THE ROTATIONAL DEGREES OF FREEDOM OF THE NODES THAT CONSTITUTE THE 
+          SURFACES WILL NOT BE CONSTRAINED BETWEEN THE SECONDARY AND MAIN PAIR 
+          (ASSEMBLY_SHEET-DOWN, ASSEMBLY_DIE-SURFACE).
+  *surfaceinteraction, name=INTPROP-1
+  *contactpair, interaction=INTPROP-1, type=SURFACETOSURFACE, nothickness, adjust=0.002
+
+ ***NOTE: THE ROTATIONAL DEGREES OF FREEDOM OF THE NODES THAT CONSTITUTE THE 
+          SURFACES WILL NOT BE CONSTRAINED BETWEEN THE SECONDARY AND MAIN PAIR 
+          (ASSEMBLY_SHEET-DOWN, ASSEMBLY_DIE-SURFACE).
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *surface, type=ELEMENT, name=ASSEMBLY_DIE-SURFACE
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-DOWN
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-UP
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *initialconditions, type=TEMPERATURE
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *initialconditions, type=TEMPERATURE
+
+ ***NOTE: THE MAXIMUM NUMBER OF TEMPERATURE VALUES PER NODE IN THIS ANALYSIS IS 
+          9. THUS, 9 DATA FIELD(S) ON THE *INITIAL CONDITIONS, TYPE=TEMPERATURE 
+          OPTION MUST BE SPECIFIED FOR EACH NODE OR NODE SET
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *elementoutput, directions=YES
+  *Step, name=SEAT, nlgeom=YES, inc=10000
+  *Step, name=HOLD, nlgeom=YES, inc=10000
+  *Step, name=RELEASE, nlgeom=YES, inc=10000
+  *Step, name=DEMOULD, nlgeom=YES, inc=10000
+  *Step, name=FREECOOL, nlgeom=YES, inc=10000
+  *Step, name=SETTLE, nlgeom=YES, inc=1000
+  *Step, name=SEAT, nlgeom=YES, inc=10000
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *Step, name=HOLD, nlgeom=YES, inc=10000
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *Step, name=RELEASE, nlgeom=YES, inc=10000
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *Step, name=DEMOULD, nlgeom=YES, inc=10000
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *Step, name=FREECOOL, nlgeom=YES, inc=10000
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *Step, name=SETTLE, nlgeom=YES, inc=1000
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *Step, name=SEAT, nlgeom=YES, inc=10000
+  *Step, name=HOLD, nlgeom=YES, inc=10000
+  *Step, name=RELEASE, nlgeom=YES, inc=10000
+  *Step, name=DEMOULD, nlgeom=YES, inc=10000
+  *Step, name=FREECOOL, nlgeom=YES, inc=10000
+  *Step, name=SETTLE, nlgeom=YES, inc=1000
+  *solutiontechnique, type=SEPARATED
+  *Step, name=SEAT, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=1000, stabilize=0.0002, allsdtol=0.05, continue=NO
+  *boundary, fixed
+  *boundary
+  *dsload, amplitude=ON
+  *contactcontrols, main=ASSEMBLY_DIE-SURFACE, reset, secondary=ASSEMBLY_SHEET-DOWN
+  *contactcontrols, main=ASSEMBLY_DIE-SURFACE, secondary=ASSEMBLY_SHEET-DOWN, stabilize=1
+
+ ***WARNING: *CONTACT CONTROLS, STABILIZE AND AUTOMATIC STABILIZATION (e.g. 
+             *STATIC, STABILIZE) SHOULD NOT BE USED IN THE SAME STEP. THIS MAY 
+             LEAD TO EXCESSIVE DAMPING OR CONVERGENCE PROBLEMS.
+  *sfilm
+  *output, field, numberinterval=10
+  *nodeoutput
+  *elementoutput, directions=YES
+  *contactoutput, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *endstep
+
+ ***WARNING: OUTPUT AT EXACT, PREDEFINED TIME POINTS WAS REQUESTED IN THIS 
+             STEP. Abaqus MIGHT ADJUST THE TIME INCREMENTATION BUT WILL NOT 
+             VIOLATE THE MINIMUM TIME INCREMENT ALLOWED IN THE STEP IN ORDER TO 
+             WRITE OUTPUT AT THOSE POINTS. CONSEQUENTLY, IN SOME CASES Abaqus 
+             MIGHTWRITE OUTPUT IMMEDIATELY AFTER THE SPECIFIED TIME POINTS, 
+             INSTEAD OF AT THE TIME POINTS. IN ADDITION, THE NUMBER OF 
+             INCREMENTS REQUIRED TO COMPLETE THE STEP WILL IN GENERAL INCREASE.
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+  *Step, name=HOLD, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.0002, allsdtol=0.05, continue=NO
+  *output, field, numberinterval=10
+  *nodeoutput
+  *elementoutput, directions=YES
+  *contactoutput, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *endstep
+
+ ***WARNING: OUTPUT AT EXACT, PREDEFINED TIME POINTS WAS REQUESTED IN THIS 
+             STEP. Abaqus MIGHT ADJUST THE TIME INCREMENTATION BUT WILL NOT 
+             VIOLATE THE MINIMUM TIME INCREMENT ALLOWED IN THE STEP IN ORDER TO 
+             WRITE OUTPUT AT THOSE POINTS. CONSEQUENTLY, IN SOME CASES Abaqus 
+             MIGHTWRITE OUTPUT IMMEDIATELY AFTER THE SPECIFIED TIME POINTS, 
+             INSTEAD OF AT THE TIME POINTS. IN ADDITION, THE NUMBER OF 
+             INCREMENTS REQUIRED TO COMPLETE THE STEP WILL IN GENERAL INCREASE.
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+  *Step, name=RELEASE, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+
+ ***WARNING: CONSTANT DAMPING FACTOR WILL BE USED THROUGHOUT THE WHOLE STEP 
+             SINCE ALLSDTOL IS EQUAL TO ZERO.
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW, fixed
+  *boundary, op=NEW, fixed
+  *dsload, amplitude=OFF
+  *controls, reset
+  *controls, analysis=DISCONTINUOUS
+  *output, field, numberinterval=10
+  *nodeoutput
+  *elementoutput, directions=YES
+  *contactoutput, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *endstep
+
+ ***WARNING: OUTPUT AT EXACT, PREDEFINED TIME POINTS WAS REQUESTED IN THIS 
+             STEP. Abaqus MIGHT ADJUST THE TIME INCREMENTATION BUT WILL NOT 
+             VIOLATE THE MINIMUM TIME INCREMENT ALLOWED IN THE STEP IN ORDER TO 
+             WRITE OUTPUT AT THOSE POINTS. CONSEQUENTLY, IN SOME CASES Abaqus 
+             MIGHTWRITE OUTPUT IMMEDIATELY AFTER THE SPECIFIED TIME POINTS, 
+             INSTEAD OF AT THE TIME POINTS. IN ADDITION, THE NUMBER OF 
+             INCREMENTS REQUIRED TO COMPLETE THE STEP WILL IN GENERAL INCREASE.
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+  *Step, name=DEMOULD, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+
+ ***WARNING: CONSTANT DAMPING FACTOR WILL BE USED THROUGHOUT THE WHOLE STEP 
+             SINCE ALLSDTOL IS EQUAL TO ZERO.
+  *dsload, op=NEW
+  *modelchange, type=CONTACTPAIR, remove
+  *sfilm
+  *controls, reset
+  *controls, analysis=DISCONTINUOUS
+  *output, field, numberinterval=10
+  *nodeoutput
+  *elementoutput, directions=YES
+  *contactoutput, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *solutiontechnique, type=SEPARATED
+  *endstep
+
+ ***WARNING: OUTPUT AT EXACT, PREDEFINED TIME POINTS WAS REQUESTED IN THIS 
+             STEP. Abaqus MIGHT ADJUST THE TIME INCREMENTATION BUT WILL NOT 
+             VIOLATE THE MINIMUM TIME INCREMENT ALLOWED IN THE STEP IN ORDER TO 
+             WRITE OUTPUT AT THOSE POINTS. CONSEQUENTLY, IN SOME CASES Abaqus 
+             MIGHTWRITE OUTPUT IMMEDIATELY AFTER THE SPECIFIED TIME POINTS, 
+             INSTEAD OF AT THE TIME POINTS. IN ADDITION, THE NUMBER OF 
+             INCREMENTS REQUIRED TO COMPLETE THE STEP WILL IN GENERAL INCREASE.
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+  *Step, name=FREECOOL, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+
+ ***WARNING: CONSTANT DAMPING FACTOR WILL BE USED THROUGHOUT THE WHOLE STEP 
+             SINCE ALLSDTOL IS EQUAL TO ZERO.
+  *boundary, fixed
+  *boundary, fixed
+  *boundary, fixed
+  *controls, reset
+  *controls, analysis=DISCONTINUOUS
+  *output, field, numberinterval=10
+  *nodeoutput
+  *elementoutput, directions=YES
+  *contactoutput, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *solutiontechnique, type=SEPARATED
+  *endstep
+
+ ***WARNING: OUTPUT AT EXACT, PREDEFINED TIME POINTS WAS REQUESTED IN THIS 
+             STEP. Abaqus MIGHT ADJUST THE TIME INCREMENTATION BUT WILL NOT 
+             VIOLATE THE MINIMUM TIME INCREMENT ALLOWED IN THE STEP IN ORDER TO 
+             WRITE OUTPUT AT THOSE POINTS. CONSEQUENTLY, IN SOME CASES Abaqus 
+             MIGHTWRITE OUTPUT IMMEDIATELY AFTER THE SPECIFIED TIME POINTS, 
+             INSTEAD OF AT THE TIME POINTS. IN ADDITION, THE NUMBER OF 
+             INCREMENTS REQUIRED TO COMPLETE THE STEP WILL IN GENERAL INCREASE.
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+  *Step, name=SETTLE, nlgeom=YES, inc=1000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10
+  *controls, reset
+  *controls, analysis=DISCONTINUOUS
+  *output, field, numberinterval=10
+  *nodeoutput
+  *elementoutput, directions=YES
+  *contactoutput, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *solutiontechnique, type=SEPARATED
+  *endstep
+
+ ***WARNING: OUTPUT AT EXACT, PREDEFINED TIME POINTS WAS REQUESTED IN THIS 
+             STEP. Abaqus MIGHT ADJUST THE TIME INCREMENTATION BUT WILL NOT 
+             VIOLATE THE MINIMUM TIME INCREMENT ALLOWED IN THE STEP IN ORDER TO 
+             WRITE OUTPUT AT THOSE POINTS. CONSEQUENTLY, IN SOME CASES Abaqus 
+             MIGHTWRITE OUTPUT IMMEDIATELY AFTER THE SPECIFIED TIME POINTS, 
+             INSTEAD OF AT THE TIME POINTS. IN ADDITION, THE NUMBER OF 
+             INCREMENTS REQUIRED TO COMPLETE THE STEP WILL IN GENERAL INCREASE.
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+
+ ***WARNING: INTEGRATION AND SECTION POINT OUTPUT VARIABLES WILL NOT BE OUTPUT 
+             FOR DEFORMABLE ELEMENTS THAT ARE DECLARED AS RIGID USING THE 
+             *RIGID BODY OPTION
+  *boundary
+  *Step, name=SEAT, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=1000, stabilize=0.0002, allsdtol=0.05, continue=NO
+  *boundary, fixed
+  *boundary
+  *endstep
+
+ ***WARNING: BOUNDARY CONDITIONS ON DEGREES OF FREEDOM CONSTRAINED BY A TYPE 
+             BOUNDARY CONDITION ARE BEING REDEFINED ON AN INDIVIDUAL DEGREE OF 
+             FREEDOM BASIS
+  *Step, name=HOLD, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.0002, allsdtol=0.05, continue=NO
+  *endstep
+  *Step, name=RELEASE, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW, fixed
+  *boundary, op=NEW, fixed
+  *endstep
+  *Step, name=DEMOULD, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+  *endstep
+  *Step, name=FREECOOL, nlgeom=YES, inc=10000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10, stabilize=0.2, allsdtol=0, continue=NO
+  *boundary, fixed
+  *boundary, fixed
+  *boundary, fixed
+  *endstep
+  *Step, name=SETTLE, nlgeom=YES, inc=1000
+  *coupledtemperature-displacement, creep=NONE, deltmx=10
+  *endstep
+
+ ***WARNING: A DIFFERENT NUMBER OF TEMPERATURE DEGREES OF FREEDOM ARE USED IN 
+             TWO DIFFERENT SHELL SECTIONS. THE TEMPERATURE FIELD MAY NOT BE 
+             CONTINUOUS IF THE ELEMENTS INCLUDED IN THESE SECTIONS SHARE NODES. 
+             FOR COMPATIBILITY *MPC OR *EQUATION OPTION IS NEEDED.
+
+
+
+     - (RAMP) OR (STEP) - INDICATE USE OF DEFAULT AMPLITUDES ASSOCIATED WITH THE STEP
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                 19679
+          NUMBER OF ELEMENTS DEFINED BY THE USER AND *TIE        8126
+          NUMBER OF INTERNAL ELEMENTS GENERATED FOR CONTACT     11552
+          NUMBER OF NODES IS                                    43050
+          NUMBER OF NODES DEFINED BY THE USER                    8394
+          NUMBER OF INTERNAL NODES GENERATED BY THE PROGRAM     34656
+          TOTAL NUMBER OF VARIABLES IN THE MODEL               150550
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =      1.8    
+       SYSTEM TIME (SEC)    =     0.38    
+       TOTAL CPU TIME (SEC) =      2.2    
+       WALLCLOCK TIME (SEC) =            2
+1
+
+   Abaqus 2025.HF11                                  Date 12-Dec-2026   Time 00:21:46
+   For use by AARHUS under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    2  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       2     C O U P L E D - T E M P E R A T U R E - D I S P L A C E M E N T   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                1.000E-02
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-10
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                0.100    
+
+          CREEP AND SWELLING EFFECTS ARE OMITTED IN THIS STEP
+
+     THE SIZE OF THE TIME INCREMENT IS CONTROLLED BY -
+          THE TEMPERATURE CHANGE PER INCREMENT NOT EXCEEDING           1.000E+03
+
+     ADAPTIVE AUTOMATIC STABILIZATION WITH 
+     INITIAL DISSIPATION INTENSITY =   2.000E-04
+          THE RATE DEPENDENCY WILL BE CONSIDERED IN THIS STEP
+
+          CREEP AND SWELLING EFFECTS WILL BE IGNORED.
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+
+   NOTE:  THE FOLLOWING CENTER OF MASS AND MOMENT OF INERTIA CALCULATIONS ARE BASED ON CURRENT POSITION
+
+
+
+                    TOTAL MASS OF MODEL
+
+                       42.38085    
+
+
+                    LOCATION OF THE CENTER OF MASS OF THE MODEL
+
+                      2.5040607E-03      9.0972380E-03     -0.2080012    
+
+
+                    MOMENTS OF INERTIA ABOUT THE ORIGIN
+                           I(XX)               I(YY)               I(ZZ)
+
+                       11.90536           29.24155           35.93658    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE ORIGIN
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -6.7646044E-03     -0.1918269          0.8828276    
+
+
+                    MOMENTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XX)               I(YY)               I(ZZ)
+
+                       10.06826           27.40770           35.93281    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -5.7991672E-03     -0.2139009          0.8026331    
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.27E+11              122               1161
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2025.HF11                                  Date 12-Dec-2026   Time 00:26:49
+   For use by AARHUS under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    3  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       3     C O U P L E D - T E M P E R A T U R E - D I S P L A C E M E N T   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                1.000E-02
+          AND A TOTAL TIME PERIOD OF                            299.    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-10
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 15.0    
+
+          CREEP AND SWELLING EFFECTS ARE OMITTED IN THIS STEP
+
+     THE SIZE OF THE TIME INCREMENT IS CONTROLLED BY -
+          THE TEMPERATURE CHANGE PER INCREMENT NOT EXCEEDING            10.0    
+
+     ADAPTIVE AUTOMATIC STABILIZATION WITH 
+     INITIAL DISSIPATION INTENSITY =   2.000E-04
+          THE RATE DEPENDENCY WILL BE CONSIDERED IN THIS STEP
+
+          CREEP AND SWELLING EFFECTS WILL BE IGNORED.
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+
+   NOTE:  THE FOLLOWING CENTER OF MASS AND MOMENT OF INERTIA CALCULATIONS ARE BASED ON CURRENT POSITION
+
+
+
+                    TOTAL MASS OF MODEL
+
+                       42.38085    
+
+
+                    LOCATION OF THE CENTER OF MASS OF THE MODEL
+
+                      2.5038323E-03      9.1007113E-03     -0.2079609    
+
+
+                    MOMENTS OF INERTIA ABOUT THE ORIGIN
+                           I(XX)               I(YY)               I(ZZ)
+
+                       11.90463           29.24006           35.93602    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE ORIGIN
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -6.7568071E-03     -0.1918170          0.8828466    
+
+
+                    MOMENTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XX)               I(YY)               I(ZZ)
+
+                       10.06824           27.40692           35.93224    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -5.7910894E-03     -0.2138847          0.8026369    
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.27E+11              122               1162
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2025.HF11                                  Date 12-Dec-2026   Time 00:38:18
+   For use by AARHUS under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    4  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       4     C O U P L E D - T E M P E R A T U R E - D I S P L A C E M E N T   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                5.000E-02
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-10
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                0.100    
+
+          CREEP AND SWELLING EFFECTS ARE OMITTED IN THIS STEP
+
+     THE SIZE OF THE TIME INCREMENT IS CONTROLLED BY -
+          THE TEMPERATURE CHANGE PER INCREMENT NOT EXCEEDING            10.0    
+
+     AUTOMATIC STABILIZATION WITH DISSIPATION INTENSITY =   0.200    
+          THE RATE DEPENDENCY WILL BE CONSIDERED IN THIS STEP
+
+          CREEP AND SWELLING EFFECTS WILL BE IGNORED.
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+
+   NOTE:  THE FOLLOWING CENTER OF MASS AND MOMENT OF INERTIA CALCULATIONS ARE BASED ON CURRENT POSITION
+
+
+
+                    TOTAL MASS OF MODEL
+
+                       42.38085    
+
+
+                    LOCATION OF THE CENTER OF MASS OF THE MODEL
+
+                      2.5038370E-03      9.1005900E-03     -0.2079609    
+
+
+                    MOMENTS OF INERTIA ABOUT THE ORIGIN
+                           I(XX)               I(YY)               I(ZZ)
+
+                       11.90448           29.23993           35.93576    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE ORIGIN
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -6.7567487E-03     -0.1918159          0.8828284    
+
+
+                    MOMENTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XX)               I(YY)               I(ZZ)
+
+                       10.06810           27.40679           35.93198    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -5.7910420E-03     -0.2138837          0.8026198    
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.27E+11              122               1162
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2025.HF11                                  Date 12-Dec-2026   Time 00:58:41
+   For use by AARHUS under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    5  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       5     C O U P L E D - T E M P E R A T U R E - D I S P L A C E M E N T   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                1.000E-02
+          AND A TOTAL TIME PERIOD OF                           1.000E-02
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-10
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                1.000E-02
+
+          CREEP AND SWELLING EFFECTS ARE OMITTED IN THIS STEP
+
+     THE SIZE OF THE TIME INCREMENT IS CONTROLLED BY -
+          THE TEMPERATURE CHANGE PER INCREMENT NOT EXCEEDING            10.0    
+
+     AUTOMATIC STABILIZATION WITH DISSIPATION INTENSITY =   0.200    
+          THE RATE DEPENDENCY WILL BE CONSIDERED IN THIS STEP
+
+          CREEP AND SWELLING EFFECTS WILL BE IGNORED.
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+
+   NOTE:  THE FOLLOWING CENTER OF MASS AND MOMENT OF INERTIA CALCULATIONS ARE BASED ON CURRENT POSITION
+
+
+
+                    TOTAL MASS OF MODEL
+
+                       42.38085    
+
+
+                    LOCATION OF THE CENTER OF MASS OF THE MODEL
+
+                      2.4949034E-03      9.1684166E-03     -0.2063080    
+
+
+                    MOMENTS OF INERTIA ABOUT THE ORIGIN
+                           I(XX)               I(YY)               I(ZZ)
+
+                       11.87077           29.19147           35.92208    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE ORIGIN
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -6.7869914E-03     -0.1926106          0.8781218    
+
+
+                    MOMENTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XX)               I(YY)               I(ZZ)
+
+                       10.06335           27.38735           35.91826    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -5.8175586E-03     -0.2144248          0.7979577    
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.38E+09              112                255
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2025.HF11                                  Date 12-Dec-2026   Time 01:02:59
+   For use by AARHUS under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    6  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       6     C O U P L E D - T E M P E R A T U R E - D I S P L A C E M E N T   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                0.100    
+          AND A TOTAL TIME PERIOD OF                           2.400E+03
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-10
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 120.    
+
+          CREEP AND SWELLING EFFECTS ARE OMITTED IN THIS STEP
+
+     THE SIZE OF THE TIME INCREMENT IS CONTROLLED BY -
+          THE TEMPERATURE CHANGE PER INCREMENT NOT EXCEEDING            10.0    
+
+     AUTOMATIC STABILIZATION WITH DISSIPATION INTENSITY =   0.200    
+          THE RATE DEPENDENCY WILL BE CONSIDERED IN THIS STEP
+
+          CREEP AND SWELLING EFFECTS WILL BE IGNORED.
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+
+   NOTE:  THE FOLLOWING CENTER OF MASS AND MOMENT OF INERTIA CALCULATIONS ARE BASED ON CURRENT POSITION
+
+
+
+                    TOTAL MASS OF MODEL
+
+                       42.38085    
+
+
+                    LOCATION OF THE CENTER OF MASS OF THE MODEL
+
+                      2.7497064E-03      8.9621600E-03     -6.5882453E-02
+
+
+                    MOMENTS OF INERTIA ABOUT THE ORIGIN
+                           I(XX)               I(YY)               I(ZZ)
+
+                       17.69402           35.09418           35.98591    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE ORIGIN
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -1.0715774E-02     -0.2834062          0.8659995    
+
+
+                    MOMENTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XX)               I(YY)               I(ZZ)
+
+                       17.50666           34.90991           35.98219    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -9.6713699E-03     -0.2910838          0.8409758    
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.32E+09              112                253
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2025.HF11                                  Date 12-Dec-2026   Time 01:11:03
+   For use by AARHUS under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    7  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       7     C O U P L E D - T E M P E R A T U R E - D I S P L A C E M E N T   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                0.100    
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-10
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+          CREEP AND SWELLING EFFECTS ARE OMITTED IN THIS STEP
+
+     THE SIZE OF THE TIME INCREMENT IS CONTROLLED BY -
+          THE TEMPERATURE CHANGE PER INCREMENT NOT EXCEEDING            10.0    
+          THE RATE DEPENDENCY WILL BE CONSIDERED IN THIS STEP
+
+          CREEP AND SWELLING EFFECTS WILL BE IGNORED.
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+
+   NOTE:  THE FOLLOWING CENTER OF MASS AND MOMENT OF INERTIA CALCULATIONS ARE BASED ON CURRENT POSITION
+
+
+
+                    TOTAL MASS OF MODEL
+
+                       42.38085    
+
+
+                    LOCATION OF THE CENTER OF MASS OF THE MODEL
+
+                      2.4404273E-03      9.1468229E-03     -6.0801832E-02
+
+
+                    MOMENTS OF INERTIA ABOUT THE ORIGIN
+                           I(XX)               I(YY)               I(ZZ)
+
+                       18.22002           35.60306           35.96603    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE ORIGIN
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -9.1668734E-03     -0.2114265          0.9056429    
+
+
+                    MOMENTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XX)               I(YY)               I(ZZ)
+
+                       18.05980           35.44613           35.96223    
+
+
+                    PRODUCTS OF INERTIA ABOUT THE CENTER OF MASS
+                           I(XY)               I(XZ)               I(YZ)
+
+                     -8.2208415E-03     -0.2177151          0.8820731    
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.32E+09               98                243
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+
+
+          THE ANALYSIS HAS BEEN COMPLETED
+
+
+
+                              ANALYSIS COMPLETE
+                              WITH     38 WARNING MESSAGES ON THE DAT FILE
+                              AND      85 WARNING MESSAGES ON THE MSG FILE
+                                       51 WARNINGS ARE FOR NUMERICAL PROBLEMS
+                                       13 WARNINGS ARE FOR NEGATIVE EIGENVALUES
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     2.89E+03
+       SYSTEM TIME (SEC)    =     1.03E+02
+       TOTAL CPU TIME (SEC) =     2.99E+03
+       WALLCLOCK TIME (SEC) =         3028

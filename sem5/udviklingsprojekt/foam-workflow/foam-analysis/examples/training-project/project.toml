@@ -1,0 +1,73 @@
+# All relative paths are resolved against this file's directory.
+[paths]
+inputs = ["../training-inputs"]
+output_dir = "results"
+
+[geometry]
+width_mm = 25.0
+thickness_mm = 10.0
+reference_length_mm = 50.0
+overall_length_mm = 150.0
+plate_length_mm = 25.0
+
+[plan]
+specimens_per_condition = 5
+baseline_temperature_c = 25.0
+PET = [25.0, 85.0, 150.0]
+SAN = [25.0, 65.0, 110.0]
+PVC = [25.0, 65.0, 110.0]
+
+[force_zero]
+# Force at acquisition start is the default reference, not a proven unloaded tare.
+method = "first_sample"
+large_offset_absolute_n = 5.0
+large_offset_fraction = 0.05
+
+[fit]
+force_fraction_min = 0.05
+force_fraction_max = 0.50
+min_points = 20
+min_span_pct = 0.20
+min_r_squared = 0.995
+sensitivity_fraction = 0.10
+
+[statistics]
+confidence_level = 0.95
+alpha = 0.05
+
+[quality]
+speed_relative_tolerance = 0.10
+time_gap_factor = 3.0
+
+[uncertainty]
+# Bounds are not standard deviations: rectangular models use bound / sqrt(3).
+width_bound_mm = 0.1
+thickness_bound_mm = 0.1
+reference_length_bound_mm = 0.1
+# Correlation order: width, thickness, reference length. Identity is an assumption.
+geometry_correlation = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+force_relative_bound = 0.006
+force_min_n = 100.0
+force_max_n = 10000.0
+force_specification_verified = false
+# "bounds" gives a coherent sensitivity envelope, not a confidence interval.
+# "calibrated_gain" requires displacement_gain_standard_uncertainty_relative
+# and displacement_calibration_verified = true, supported by calibration data.
+displacement_mode = "bounds"
+displacement_absolute_bound_mm = 0.008
+displacement_relative_bound = 0.0005
+displacement_calibration_verified = false
+
+[uncertainty.temperature_bounds_c]
+# Applicable at the stated setpoints only; no interpolation is assumed.
+"65" = 0.5
+"280" = 3.0
+
+[plot]
+PET = "#167d8d"
+SAN = "#bd8e00"
+PVC = "#805039"
+
+[source_overrides]
+# Only needed for conflicting acquired data under one UUID.
+# "run-uuid" = "full SHA256 of the chosen source archive"

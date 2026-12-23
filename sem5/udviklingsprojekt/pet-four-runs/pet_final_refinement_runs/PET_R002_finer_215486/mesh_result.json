@@ -1,0 +1,76 @@
+{
+  "ALLAE_final_J": -1.9907830953598022,
+  "ALLCCDW_final_J": 95.55121612548828,
+  "ALLIE_final_J": 2.1424951553344727,
+  "ALLPD_final_J": 3.6304073333740234,
+  "ALLSD_final_J": 58.40953063964844,
+  "ALLSE_final_J": 0.5028711557388306,
+  "FORM_ALLAE_IE_max": 0.001125655767895541,
+  "FORM_ALLAE_IE_p95": 0.0010992101091057494,
+  "FORM_ALLKE_IE_max": 3.268295861177591e-06,
+  "FORM_ALLKE_IE_p95": 7.223645996251951e-09,
+  "FREECOOL_T_max": 23.64306640625,
+  "FREECOOL_T_min": 23.222511291503906,
+  "FREECOOL_end_time": 2400.0,
+  "T_global_max": 150.00344848632812,
+  "T_global_min": 20.750905990600586,
+  "completed": true,
+  "fingerprint": "56e9c71cdf9a5d90718f1831b260f5cdd09e7e09579c2c6b115e0414a4737cc9",
+  "last_temperature_frame": {
+    "T_max": 23.6415958404541,
+    "T_min": 23.222000122070312,
+    "step": "SETTLE",
+    "step_time": 1.0
+  },
+  "max_springback_mm": 120.5953156863569,
+  "mesh": "finer",
+  "nonfinite_temperatures": 0,
+  "part_nodes": 6095,
+  "rms_springback_mm": 49.99840083179248,
+  "run_directory": "/home/au761714/kwfe-prime/PET_R002_form60_hold300_cte80/pet_final_refinement_runs/PET_R002_finer_215486",
+  "temperature_target_met": true,
+  "thermal_steps": {
+    "DEMOULD": {
+      "T_max": 134.25924682617188,
+      "T_min": 20.750905990600586,
+      "end_T_max": 134.19073486328125,
+      "end_T_min": 22.081741333007812,
+      "end_time": 0.009999999776482582
+    },
+    "FREECOOL": {
+      "T_max": 134.19073486328125,
+      "T_min": 22.081741333007812,
+      "end_T_max": 23.64306640625,
+      "end_T_min": 23.222511291503906,
+      "end_time": 2400.0
+    },
+    "HOLD": {
+      "T_max": 150.00344848632812,
+      "T_min": 23.030176162719727,
+      "end_T_max": 134.29563903808594,
+      "end_T_min": 23.030176162719727,
+      "end_time": 299.0
+    },
+    "RELEASE": {
+      "T_max": 134.29563903808594,
+      "T_min": 20.750905990600586,
+      "end_T_max": 134.25924682617188,
+      "end_T_min": 20.750905990600586,
+      "end_time": 1.0
+    },
+    "SEAT": {
+      "T_max": 150.00344848632812,
+      "T_min": 23.069599151611328,
+      "end_T_max": 150.00344848632812,
+      "end_T_min": 23.073726654052734,
+      "end_time": 1.0
+    },
+    "SETTLE": {
+      "T_max": 23.64306640625,
+      "T_min": 23.222000122070312,
+      "end_T_max": 23.6415958404541,
+      "end_T_min": 23.222000122070312,
+      "end_time": 1.0
+    }
+  }
+}

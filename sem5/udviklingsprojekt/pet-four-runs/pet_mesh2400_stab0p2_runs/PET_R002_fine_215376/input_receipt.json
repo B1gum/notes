@@ -1,0 +1,27 @@
+{
+  "COOL_sha256": "469b77ab8ce01e30817ceb05417aaabe9ecc2503f3958f104a80e0229cd38537",
+  "FORM_reused": true,
+  "FORM_sha256": "6ff68085a1118bfb5c9e3ab53d598b3e57a141b288f894351c284795bfd55def",
+  "FORM_source": {
+    "folder": "/home/au761714/kwfe-prime/PET_R002_form60_hold300_cte80/pet_mesh2400_runs/PET_R002_fine_215281",
+    "job": "FORM_fine_free_fam002"
+  },
+  "numerical_controls": {
+    "STAB_FREE": 0.2,
+    "T_DEMOULD": 0.01,
+    "T_FREE": 2400.0,
+    "separated_steps": [
+      "DEMOULD",
+      "FREECOOL",
+      "SETTLE"
+    ],
+    "sequence": [
+      "SEAT",
+      "HOLD",
+      "RELEASE",
+      "DEMOULD",
+      "FREECOOL",
+      "SETTLE"
+    ]
+  }
+}

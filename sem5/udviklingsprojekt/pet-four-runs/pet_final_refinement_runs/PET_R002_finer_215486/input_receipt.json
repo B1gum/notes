@@ -1,0 +1,44 @@
+{
+  "COOL_sha256": "7304faa8c9f0bca5ad8f3d06694fac9ed9acfabdfe06195d1e32ab7e3b67ecfa",
+  "FORM_reused": false,
+  "FORM_sha256": "cd348d3360c1f3eb5cd6ed888b414f64306d2bd91ce3cd2c60d0a18766c49728",
+  "mesh_override": {
+    "after": {
+      "die_seed": 0.03,
+      "n_sheet": 84,
+      "n_tpts": 9
+    },
+    "before": {
+      "die_seed": 0.03,
+      "n_sheet": 50,
+      "n_tpts": 9
+    },
+    "build_mode": "fine"
+  },
+  "numerical_controls": {
+    "STAB_FREE": 0.2,
+    "T_DEMOULD": 0.01,
+    "T_FREE": 2400.0,
+    "separated_steps": [
+      "DEMOULD",
+      "FREECOOL",
+      "SETTLE"
+    ],
+    "sequence": [
+      "SEAT",
+      "HOLD",
+      "RELEASE",
+      "DEMOULD",
+      "FREECOOL",
+      "SETTLE"
+    ]
+  },
+  "verified_mesh": {
+    "elements": 8064,
+    "elements_x": 126,
+    "elements_y": 64,
+    "nodes": 8255,
+    "spacing_x_m": 0.0178952380952381,
+    "spacing_y_m": 0.018085484375
+  }
+}

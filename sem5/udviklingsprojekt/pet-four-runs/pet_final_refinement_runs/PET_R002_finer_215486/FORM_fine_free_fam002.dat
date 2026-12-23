@@ -1,0 +1,204 @@
+1
+
+   Abaqus 2025.HF11                                  Date 12-Dec-2026   Time 17:22:14
+   For use by AARHUS under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes Americas Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine s06n03.prime.net 
+                          you are authorized to run
+                          Abaqus/Explicit until 13-Mar-2027
+
+                          Your site id is: R1132103661920 
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/locations/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                    Abaqus 2025.HF11                     * 
+                *                                                         * 
+                *       BUILD ID: 2026_12_04-11.53.39 RELr427 199644      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2025.HF11 manuals                       * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *heading
+  *material, name=DIE-MATERIAL
+  *conductivity
+  *density
+  *elastic
+  *specificheat
+
+ ***WARNING: THE ABSOLUTE ZERO TEMPERATURE HAS NOT BEEN SPECIFIED FOR COMPUTING 
+             INTERNAL THERMAL ENERGY USING THE ABSOLUTE ZERO PARAMETER ON THE 
+             *PHYSICAL CONSTANTS OPTION. A DEFAULT VALUE OF 0.0000 WILL BE 
+             ASSUMED.
+  *material, name=FOAM
+  *conductivity
+  *damping, alpha=20
+  *density
+  *elastic
+  *expansion, zero=150
+  *plastic
+  *specificheat
+  *shellsection, elset=ASSEMBLY_DIEINSTANCE_DIEFACES, material=DIE-MATERIAL
+  *shellsection, elset=ASSEMBLY_BLANKETINSTANCE_SHEET, material=FOAM, controls=EC-1
+  *sectioncontrols, name=EC-1, hourglass=ENHANCED
+
+ ***WARNING: THE PARAMETER HOURGLASS ON THE *SECTION CONTROLS OPTION IS 
+             RELEVANT FOR SOLID, MEMBRANE, AND SHELL ELEMENTS WITH REDUCED 
+             INTEGRATION WHEREVER APPLICABLE. THIS WARNING CAN BE IGNORED IF 
+             THE FEATURE IS APPLIED TO THESE ELEMENT TYPES ONLY.
+  *shellsection, elset=ASSEMBLY_DIEINSTANCE_DIEFACES, material=DIE-MATERIAL
+  *shellsection, elset=ASSEMBLY_BLANKETINSTANCE_SHEET, material=FOAM, controls=EC-1
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *surface, type=ELEMENT, name=ASSEMBLY_DIE-SURFACE
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-DOWN
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-UP
+  *surfacepropertyassignment, property=THICKNESS
+  *surface, type=ELEMENT, name=ASSEMBLY_DIE-SURFACE
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-DOWN
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-UP
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *surfaceinteraction, name=INTPROP-1
+  *friction
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *boundary
+  *boundary
+  *surfacepropertyassignment, property=THICKNESS
+  *rigidbody, refnode=ASSEMBLY_RP-DIE, elset=ASSEMBLY_FACES-DIE, isothermal=YES
+  *initialconditions, type=TEMPERATURE
+  *initialconditions, type=TEMPERATURE
+  *friction
+  *gapconductance
+  *initialconditions, type=TEMPERATURE
+
+ ***NOTE: THE MAXIMUM NUMBER OF TEMPERATURE VALUES PER NODE IN THIS ANALYSIS IS 
+          9. THUS, 9 DATA FIELD(S) ON THE *INITIAL CONDITIONS, TYPE=TEMPERATURE 
+          OPTION MUST BE SPECIFIED FOR EACH NODE OR NODE SET
+  *initialconditions, type=TEMPERATURE
+
+ ***NOTE: THE MAXIMUM NUMBER OF TEMPERATURE VALUES PER NODE IN THIS ANALYSIS IS 
+          9. THUS, 9 DATA FIELD(S) ON THE *INITIAL CONDITIONS, TYPE=TEMPERATURE 
+          OPTION MUST BE SPECIFIED FOR EACH NODE OR NODE SET
+  *elementoutput, directions=YES
+  *output, field, numberinterval=10
+  *output, history, variable=PRESELECT
+  *step, name=FORM, nlgeom=YES
+  *step, name=FORM, nlgeom=YES
+  *dynamictemperature-displacement, explicit
+  *boundary
+  *dsload, amplitude=RAMP
+  *output, field, numberinterval=10
+  *nodeoutput
+  *elementoutput, directions=YES
+  *contactoutput, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *endstep
+  *surface, type=ELEMENT, name=ASSEMBLY_DIE-SURFACE
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-DOWN
+  *surface, type=ELEMENT, name=ASSEMBLY_SHEET-UP
+  *surfaceinteraction, name=INTPROP-1
+  *friction
+  *surfacebehavior, pressure-overclosure=LINEAR
+  *gapconductance
+  *boundary
+  *contact, op=NEW
+
+ ***WARNING: OP=NEW on *CONTACT is ignored when the general contact definition 
+             is specified as model data.
+  *contactinclusions
+  *contactpropertyassignment
+  *surfacepropertyassignment, property=THICKNESS
+  *contactformulation, type=PUREMAIN-SECONDARY
+  *step, name=FORM, nlgeom=YES
+  *dynamictemperature-displacement, explicit
+  *boundary
+  *endstep
+
+ ***WARNING: BOUNDARY CONDITIONS ON DEGREES OF FREEDOM CONSTRAINED BY A TYPE 
+             BOUNDARY CONDITION ARE BEING REDEFINED ON AN INDIVIDUAL DEGREE OF 
+             FREEDOM BASIS
+
+ ***WARNING: A DIFFERENT NUMBER OF TEMPERATURE DEGREES OF FREEDOM ARE USED IN 
+             TWO DIFFERENT SHELL SECTIONS. THE TEMPERATURE FIELD MAY NOT BE 
+             CONTINUOUS IF THE ELEMENTS INCLUDED IN THESE SECTIONS SHARE NODES.
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                 13302
+          NUMBER OF NODES IS                                    13646
+          NUMBER OF NODES DEFINED BY THE USER                   13646
+          TOTAL NUMBER OF VARIABLES IN THE MODEL               204682
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     0.53    
+       SYSTEM TIME (SEC)    =     7.00E-02
+       TOTAL CPU TIME (SEC) =     0.60    
+       WALLCLOCK TIME (SEC) =            1

@@ -52,14 +52,15 @@ For isotropiske materialer simplificeres spændings-tøjningsrelationen til
   S_{12} & S_{12} & S_{11} & 0 & 0 & 0\\
   0 & 0 & 0 & 2 \left( S_{11} - S_{12} \right) & 0 & 0\\
   0 & 0 & 0 & 0 & 2 \left( S_{11} - S_{12} \right) & 0\\
-  0 & 0 & 0 & 0 & 0 & 2 \left( S_{11} - S_{12} \right) \begin{bmatrix}
+  0 & 0 & 0 & 0 & 0 & 2 \left( S_{11} - S_{12} \right)
+  \end{bmatrix}
+  \begin{bmatrix}
     \sigma_1\\
   \sigma_2\\
   \sigma_3\\
   \tau_{23}\\
   \tau_{31}\\
   \tau_{12}\\
-  \end{bmatrix}\\
   \end{bmatrix}
 .\end{equation*}
 Heri kan bemærkes at $S_{11} = E$ og $S_{12} = \nu$.
@@ -80,14 +81,14 @@ For et ortotropisk materiale bliver spændings-tøjningsrelationen:
   S_{13} & S_{23} & S_{33} & 0 & 0 & 0\\
   0 & 0 & 0 & S_{44} & 0 & 0\\
   0 & 0 & 0 & 0 & S_{55} & 0\\
-  0 & 0 & 0 & 0 & 0 & S_{66} \begin{bmatrix}
+  0 & 0 & 0 & 0 & 0 & S_{66}   \end{bmatrix}
+  \begin{bmatrix}
     \sigma_1\\
   \sigma_2\\
   \sigma_3\\
   \tau_{23}\\
   \tau_{31}\\
   \tau_{12}\\
-  \end{bmatrix}\\
   \end{bmatrix}
 .\end{equation*}
 Compliancematrixen her kan også skrives med udgangspunkt i materialekonstanter:
@@ -130,11 +131,11 @@ For ortotropiske materialer er $S_{ii} > 0$ og $C_{ii} > 0$, hvilket fører til 
 .\end{align*}
 Ved introduktion af den reciprokke relation har vi:
 \begin{align*}
-  \left| \nu_{12} \right| &< \sqrt{\frac{E_1}{E_2}} \\
-  \left| \nu_{23} \right| &< \sqrt{\frac{E_2}{E_3}} \\
+  \left| \nu_{12} \right| &< \sqrt{\frac{E_1}{E_2}} 
+  \left| \nu_{23} \right| &< \sqrt{\frac{E_2}{E_3}} 
   \left| \nu_{13} \right| &< \sqrt{\frac{E_1}{E_3}} \\
-  \left| \nu_{21} \right| &< \sqrt{\frac{E_2}{E_1}} \\
-  \left| \nu_{32} \right| &< \sqrt{\frac{E_3}{E_2}} \\
+  \left| \nu_{21} \right| &< \sqrt{\frac{E_2}{E_1}} 
+  \left| \nu_{32} \right| &< \sqrt{\frac{E_3}{E_2}} 
   \left| \nu_{31} \right| &< \sqrt{\frac{E_3}{E_1}}
 .\end{align*}
 

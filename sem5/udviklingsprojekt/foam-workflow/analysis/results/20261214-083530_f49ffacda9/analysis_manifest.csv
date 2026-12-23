@@ -1,0 +1,73 @@
+key,value
+software_version,0.2.18
+created_utc,2026-12-14T08:35:30.395754+00:00
+analysis_fingerprint,f49ffacda94754cf0fe1b188ff5f858a975bff07e5f54100d6acaf7f6a7f6715
+unique_runs,53
+source_occurrences,53
+measurement_basis,recorded crosshead displacement / configured 50 mm reference; apparent modulus; force reference applied before fitting and strength
+preload,0.5 N reported; neither the shared origin nor a chosen force offset recovers unrecorded preload history
+force_columns,recorded_force_n is unshifted in N; force_n is corrected; original_force retains acquisition units
+strain_plot_columns,plot_strain_fraction = apparent_strain_fraction + applied_plot_strain_shift_pct / 100; manual metadata shifts replace the selected-fit-intercept default; recorded strain and fit bounds remain unchanged
+invocation.force_zero_method,strain_origin
+figures_generated,True
+shared_origin,"strain_origin subtracts the interpolated recorded load and displacement at the chosen start. Preliminary fit membership is frozen. Peaks are stress increments. first_sample_* columns provide the first-reading comparison. normalized_curves.csv starts each usable referenced run at an explicit (0, 0)."
+normalized_runs,53
+uncertainty,partial metrology budget; separate sampling intervals and sensitivity envelopes
+pairwise_family_size,22
+training_excluded,True
+yield_method,Parallel to the selected free-intercept modulus fit. First bracketed downward crossing after the fit and through the maximum-load plateau; apparent stress increment and within-scan interpolation.
+post_yield_method,"Mean proof stress over approved modulus fits with a found proof point, by material and nominal temperature. Retain each strength-approved trace from its first threshold crossing to its pre-unloading endpoint at its original apparent strain coordinates. Interpolate and average stress with equal specimen weights from the latest crossing to the earliest retained endpoint. No mean is exported if the retained traces have no span in common."
+post_yield_interval,Pointwise Student-t confidence intervals for mean stress at each shared apparent strain. Bounds use the retained specimens and require at least two usable traces. Uncertainty in the support endpoints is outside this calculation.
+post_yield_proof_stress_interval,The group summary reports the sample SD and Student-t confidence interval for the mean of the individual proof stresses used to set the threshold.
+post_yield_fracture_cutoff,"After peak stress, flag a drop of at least 8% of peak within 1 s (or one acquired interval) that stays below the resulting level. Backtrack from the steepest sustained unloading step through adjacent drops of at least 3% of peak per second. Keep the last sample before unloading and the preceding loading trace."
+paths.inputs,"[""../data""]"
+paths.output_dir,"""results"""
+geometry.width_mm,25.0
+geometry.thickness_mm,10.0
+geometry.reference_length_mm,50.0
+geometry.overall_length_mm,150.0
+geometry.plate_length_mm,25.0
+plan.specimens_per_condition,5
+plan.baseline_temperature_c,25.0
+plan.PET,"[25.0, 87.5, 150.0]"
+plan.SAN,"[25.0, 67.5, 110.0]"
+plan.PVC,"[25.0, 67.5, 110.0]"
+force_zero.method,"""strain_origin"""
+force_zero.large_offset_absolute_n,5.0
+force_zero.large_offset_fraction,0.05
+fit.force_fraction_min,0.05
+fit.force_fraction_max,0.5
+fit.min_points,20
+fit.min_span_pct,0.2
+fit.min_r_squared,0.995
+fit.sensitivity_fraction,0.1
+statistics.confidence_level,0.95
+statistics.alpha,0.05
+quality.speed_relative_tolerance,0.1
+quality.time_gap_factor,3.0
+uncertainty.width_bound_mm,0.1
+uncertainty.thickness_bound_mm,0.1
+uncertainty.reference_length_bound_mm,0.1
+uncertainty.geometry_correlation,"[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]"
+uncertainty.force_relative_bound,0.006
+uncertainty.force_min_n,0
+uncertainty.force_max_n,10000.0
+uncertainty.force_specification_verified,false
+uncertainty.displacement_mode,"""bounds"""
+uncertainty.displacement_absolute_bound_mm,0.008
+uncertainty.displacement_relative_bound,0.0005
+uncertainty.displacement_calibration_verified,false
+uncertainty.temperature_bounds_c,"{""280"": 3.0, ""65"": 0.5}"
+plot.PET,"""#003D73"""
+plot.SAN,"""#FABB00"""
+plot.PVC,"""#5F3408"""
+plot.excluded_tests,"""hide"""
+strain_alignment.method,"""fit_intercept"""
+strain_alignment.hide_negative_strain,true
+yield.offset_pct,0.2
+environment.python,3.14.4
+environment.platform,macOS-27.0-arm64-arm-64bit-Mach-O
+environment.numpy,2.5.4
+environment.scipy,1.18.1
+environment.h5py,3.16.0
+environment.matplotlib,3.11.2

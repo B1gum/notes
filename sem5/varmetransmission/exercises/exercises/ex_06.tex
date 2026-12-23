@@ -1,0 +1,200 @@
+% !TeX root = ../master.tex
+
+\lecture{6}{2026-09-29}{Convection, Pt. II}
+
+\begin{problemwithimage}{p7_24}{7--24}
+  The forming section of a plastics plant puts out a continuous sheet of plastic that is \qty{1.2}{\meter} wide and \qty{2}{\milli\meter} thick at a rate of \qty{15}{\meter\per\minute}. The temperature of the plastic sheet is \qty{90}{\celsius} when it is exposed to the surrounding air, and the sheet is subjected to air flow at \qty{30}{\celsius} at a velocity of \qty{3}{\meter\per\second} on both sides along its surfaces normal to the direction of motion of the sheet. The width of the air cooling section is such that a fixed point on the plastic sheet passes through that section in \qty{2}{\second}. Determine the rate of heat transfer from the plastic sheet to the air.
+\end{problemwithimage}
+
+\begin{assumptions}
+  \item The plastic sheet is entirely flat
+  \item The air flow is parallel to the plastic sheet
+  \item No heat is lost through the edges of the plastic sheet
+\end{assumptions}
+
+\begin{givens}
+  T_s = \qty{90}{\celsius} & Temperature of plastic sheet \\
+  T_{\infty} = \qty{30}{\celsius} & Temperature of air \\
+  U = \qty{3}{\m\per\s} & Velocity of air \\
+  \dot{L} = \qty{15}{\m\per\minute} & Rate of plastic sheet output \\
+  l_s = \qty{2}{\mm} & Thickness of plastic sheet \\
+  w_s = \qty{1,2}{\m} & Width of plastic sheet \\
+  t_{\text{cool}} = \qty{2}{\second} & Time of cooling
+\end{givens}
+
+\begin{derivation}
+  For convective cooling, we use Newton's law of cooling
+  \begin{equation*}
+    \dot{Q}_{\text{conv}} = h A_s \left( T_s - T_{\infty} \right)
+  .\end{equation*}
+  To apply this, we must determine the average convection coefficient $h$ over the surfaces of the sheet.
+
+  First, we determine the Reynolds number of the flow using \citepage{cengel2015heatmasstransfer}{Eq.~(6--13)}
+  \begin{equation*}
+    \mathrm{Re}_x = \frac{U w_s}{\nu} = \frac{\qty{3}{\m\per\s} \cdot \qty{1,2}{\m}}{\qty{1,896e-5}{\m\squared\per\s} } = \num{189873}
+  .\end{equation*}
+  The above kinematic viscosity of air at $T_{\mathrm{avg}} = \qty{60}{\celsius}$ is taken from \citepage{cengel2015heatmasstransfer}{Tab.~A--15}.
+  As $\mathrm{Re} = \num{1,9e5} < \num{5e5}$ the flow is laminar.
+  The Prandtl number of air at \qty{60}{\celsius} is $\mathrm{Pr} = \num{0,7202}$ \citepage{cengel2015heatmasstransfer}{Tab.~A--15}.
+  Hence, the average Nusselt number over the sheet is \citepage{cengel2015heatmasstransfer}{Eq.~(7--21)}
+  \begin{equation*}
+    \mathrm{Nu}_{\text{laminar}} = \num{0,664} \sqrt{\mathrm{Re}_x} \sqrt[3]{\mathrm{Pr}} = \num{0,664} \sqrt{\num{189873}} \sqrt[3]{\num{0,7202} } = \num{259.349}
+  .\end{equation*}
+  The Nusselt number is also defined as
+  \begin{equation*}
+    \mathrm{Nu} = \frac{h w_s}{k} \quad \implies \quad h = \frac{\mathrm{Nu} \cdot k}{w_s}
+  .\end{equation*}
+  The thermal conductivity of air at \qty{60}{\celsius} is $k = \qty{0,02808}{\W\per\m\per\K}$ \citepage{cengel2015heatmasstransfer}{Tab.~A--15}.
+  Hence,
+  \begin{equation*}
+    h = \frac{\num{259,349} \cdot \qty{0,02808}{\W\per\m\per\K}}{\qty{1,2}{\m} } = \qty{6.088}{\watt\per(\kelvin.\meter^2)}
+  .\end{equation*}
+  Hence, per Newton's law of cooling
+  \begin{equation*}
+    \dot{Q} = \qty{6,088}{\W\per\m\squared\per\K} \cdot \left( 2 \cdot \qty{1,2}{\m} \cdot \qty{15}{\m\per\minute} \cdot \qty{2}{\second} \right) \cdot \left( \qty{90}{\celsius} - \qty{30}{\celsius}  \right) = \qty{0.438336}{\kilo\watt}
+  .\end{equation*}
+\end{derivation}
+
+\begin{finalresult}
+  Hence, the heat transfer rate from the plastic sheet to the air is
+  \begin{equation*}
+    \dot{Q} = \qty{438}{\W}
+  .\end{equation*}
+\end{finalresult}
+
+\begin{problem}{7--64}
+  Consider the flow of a fluid across a cylinder maintained at a constant temperature.
+  Now the free-stream velocity of the fluid is doubled.
+  Determine 
+  \begin{subproblems}
+    \subproblem the change in the drag force on the cylinder, and
+    \subproblem the rate of heat transfer between the fluid and the cylinder.
+  \end{subproblems} 
+  The initial Reynolds number is $\mathrm{Re} \approx O \left( \num{e3}  \right)$.
+\end{problem}
+
+\begin{assumptions}
+  \item The cylinder is smooth
+  \item The air is at STP
+\end{assumptions}
+
+\begin{derivation}
+
+  \derivationpart
+  Based on the given Reynolds number the flow can be assumed laminar.
+  The drag force is given by
+  \begin{equation*}
+    F_D = \frac{1}{2} \rho C_d A U^2
+  .\end{equation*}
+  The cross-sectional area $A$ remains constant when the flow velocity doubles.
+  Further, the flow is pretty much incompressible for air at velocities corresponding to the given order of size of the Reynolds number.
+  
+  \begin{figure} [ht]
+    \centering
+    \includegraphics[width=0.5\linewidth]{./figures/pf7_17.png}
+    \caption{Drag coefficient for cross-flow over a smooth cylinder. Reproduced from \citepage{cengel2015heatmasstransfer}{Fig.~7--17}.}
+    \label{fig:pf7_17}
+  \end{figure}
+
+  The drag coefficient is approximately constant at the given order of magnitude of the Reynolds number per \mref{fig:pf7_17}.
+  Hence, a doubling of the flow velocity leads to a quadrupling of the drag force
+  \begin{equation*}
+    \frac{F_{D, U=2U}}{F_{D,U=U}}  = \frac{\left( 2U \right)^2}{U^2} = 4
+  .\end{equation*}
+
+  \begin{subresult}
+    The change in the drag force due to a doubling of flow velocity is
+    \begin{equation*}
+      \frac{F_{D, U=2U}}{F_{D, U=U}} = 4
+    .\end{equation*}
+  \end{subresult}
+  
+  \derivationpart
+  For heat transfer we use Newton's law of cooling:
+  \begin{equation*}
+    \dot{Q} = A h \left( T - T_{\infty} \right) 
+  .\end{equation*}
+  Only $h$ depends on flow velocity and $\dot{Q}$ is directly proportional to $h$.
+  We have that \citepage{cengel2015heatmasstransfer}{Eq.~(7--37)}
+  \begin{equation*}
+    h = \frac{C \mathrm{Re}^{m} \mathrm{Pr}^{n} k}{D}
+  .\end{equation*}
+  The diameter $D$, the thermal conductivity of the fluid $k$ and the Prandtl number $\mathrm{Pr}$ stay constant for the doubled flow velocity.
+  As flow velocity is directly proportional to the Reynolds number $\mathrm{Re}$ and flow with $\num{40} < \mathrm{Re} < \num{4000}$ has $m = \num{0,466}$ \citepage{cengel2015heatmasstransfer}{Tab.~7--1} we get
+  \begin{equation*}
+    \frac{\dot{Q}_{U=2U}}{\dot{Q}_{U=U}} = \frac{(2\mathrm{Re})^{0,466}}{\mathrm{Re}^{\num{0,466}}} = 2^{\num{0,466}} = \num{1.38127}
+  .\end{equation*}
+
+  \begin{subresult}
+    A doubling of the flow velocity leads to
+    \begin{equation*}
+      \frac{\dot{Q}_{U=2U}}{\dot{Q}_{U=U}} = \num{1,38} 
+    .\end{equation*}
+  \end{subresult}
+\end{derivation}
+
+\begin{problemwithimage}{p7_88}{7--88}
+  An incandescent lightbulb is an inexpensive but highly inefficient device that converts electrical energy into light.
+  It converts about \qty{10}{\percent} of the electrical energy it consumes into light while converting the remaining \qty{90}{\percent} into heat.
+  The glass bulb of the lamp heats up very quickly as a result of absorbing all that heat and dissipating it to the surroundings by convection and radiation.
+
+  Consider a \qty{10}{\cm} \qty{100}{\W} lightbulb cooled by a fan that blows air at \qty{30}{\celsius} to the bulb at a velocity of \qty{2}{\m\per\s}.
+  The surrounding surfaces are also at \qty{30}{\celsius}, and the emissivity of the glass is \num{0,9}.
+  Assuming \qty{10}{\percent}  of the energy passes through the bulb as light with negligible absorption and the rest of the energy is absorbed and dissipated by the bulb itself, determine the equilibrium temperature of the glass bulb.
+  Assume a surface temperature of \qty{100}{\celsius} for evaluation of $\mu_s$.
+  Is this a good assumption?
+\end{problemwithimage}
+
+\begin{assumptions}
+  \item The lightbulb is spherical
+  \item The system is at steady-state
+\end{assumptions}
+
+\begin{givens}
+  D = \qty{10}{\cm}  & Diameter of the  lightbulb \\
+  Q = \qty{100}{\W} & Power consumption of the lightbulb \\
+  \eta = \num{0,9} & Efficiency of the lightbulb \\
+  T_{\infty} = \qty{30}{\celsius} & Ambient air temperature \\
+  T_s = \qty{100}{\celsius} & Surface temperature of the lightbulb \\
+  U = \qty{2}{\m\per\s} & Velocity of cooling air \\
+  \epsilon = \num{0,9} & Emissivity of the glass \\
+\end{givens}
+
+\begin{derivation}
+  The energy balance yields:
+  \begin{equation*}
+    \dot{Q} = \dot{Q}_{\mathrm{cond}} + \dot{Q}_{\mathrm{rad}} = h A_s (T_s - T_{\infty}) + \epsilon \sigma A_s \left( T_s^{4} - T_{\infty}^{4} \right)
+  .\end{equation*}
+  The surface area $A_s$ of the lighbulb is
+  \begin{equation*}
+    A_s = \pi D^2 = \pi \cdot \left( \qty{10}{\cm}  \right)^2 = \qty{314,159}{\centi\meter^2}
+  .\end{equation*}
+  Now, we just need to find the convection coefficient $h$ using \citepage{cengel2015heatmasstransfer}{Eq.~(7--36)}
+  \begin{equation*}
+    h = \frac{\left(2 + \left( \num{0,4} \sqrt{\mathrm{Re}} + \num{0,06} \sqrt[3]{\mathrm{Re}^2} \right) \cdot \mathrm{Pr}^{\num{0,4}} \sqrt[4]{\frac{\mu_{\infty}}{\mu_s}} \right) k}{D} 
+  .\end{equation*}
+  To use this we must first determine the Reynolds number $\mathrm{Re}$ for the flow
+  \begin{align*}
+    \mathrm{Re} = \frac{U \cdot D}{\nu}
+  .\end{align*}
+  Hence, the dynamic viscosity $\mu_s$ of the air at the surface temperature and the dynamic viscosity $\mu_{\infty}$, the Prandtl number $\mathrm{Pr}$, thermal conductivity $k$, and kinemtic viscosity $\nu$ of the air at ambient temperature must be found.
+
+  For air at $T_{\infty} = \qty{30}{\celsius}$ the dynamic viscosity is $\mu_{\infty} = \qty{1,872e-5}{\kg\per\m\per\s}$, the Prandtl number is $\mathrm{Pr} = \num{0,7282}$, the thermal conductivity is $k = \qty{0,02588}{\W\per\m\per\K}$ and the kinematic viscosity is $\nu = \qty{1,608e-5}{\square\m\per\s}$.
+  Assuming $T_s = \qty{100}{\celsius}$ as required we obtain $\mu_s = \qty{2,181e-5}{\kg\per\m\per\s}$ \citepage{cengel2015heatmasstransfer}{Tab.~A--15}.
+
+  Hence, the Reynolds number can be calculated to be:
+  \begin{equation*}
+    \mathrm{Re} = \frac{\qty{2}{\m\per\s} \cdot \qty{10}{\cm}}{\qty{1,608e-5}{\square\m\per\s}} = \num{12437.8}
+  .\end{equation*}
+  The convection coefficient is thus:
+  \begin{align*}
+    h &= \frac{\left( 2 + \left( \num{0,4} \cdot \sqrt{\num{12437,8}} + \num{0,06} \sqrt[3]{\num{12437,8}^2} \right) \cdot \num{0,7282}^{\num{0,4}} \sqrt[4]{\frac{\qty{1,872e-5}{\kg\per\m\per\s}}{\qty{2,181e-5}{\kg\per\m\per\s}}} \right) \cdot \qty{0,02588}{\W\per\m\per\K}}{\qty{10}{\cm} } \\
+      &= \qty{17.373}{\watt\per\kelvin\per\meter\squared}
+  .\end{align*}
+  For steady state we require $\dot{Q} = 0$, hence
+  \begin{equation*}
+    0 = h A_s \left( T - T_{\infty} \right) + \epsilon \sigma A_s \left( T^{4} - T_{\infty}^{4} \right)
+  .\end{equation*}
+  
+
+\end{derivation}

@@ -1,0 +1,92 @@
+{
+  "FORM_reuse": null,
+  "analysis_sha256": "5cab7c7bfedabbbeeb0c87b5dab1116b2a82c632cb3d2edeb92efbdf70f47782",
+  "auxiliary_sha256": {
+    "mesh2400_processing.py": "86b85d5c0b73593850e8f3121912f3c6c9146f300b1f8d639c05106ed521cf7f",
+    "mesh_result_metrics.py": "150145b3a1bd290d00f2f3a7daa97b3b3612d299e93776a2a8e2200e00bf5279"
+  },
+  "case": {
+    "Lx": "2.0548",
+    "Ly": "0.957471",
+    "margin": "0.1",
+    "s1": "-0.228548",
+    "s2": "0.0704597",
+    "s3": "0.00769947",
+    "s4": "-0.0305325",
+    "s5": "-0.0041225"
+  },
+  "comparison_reference": "/home/au761714/kwfe-prime/PET_R002_form60_hold300_cte80/pet_mesh2400_stab0p2_runs/PET_R002_fine_215376",
+  "die_row": 2,
+  "edges": "free",
+  "expected_mesh": {
+    "elements": 8064,
+    "elements_x": 126,
+    "elements_y": 64,
+    "nodes": 8255,
+    "spacing_x_m": 0.0178952380952381,
+    "spacing_y_m": 0.018085484375
+  },
+  "material": "PET80",
+  "mesh": "finer",
+  "mesh_override": {
+    "after": {
+      "die_seed": 0.03,
+      "n_sheet": 84,
+      "n_tpts": 9
+    },
+    "before": {
+      "die_seed": 0.03,
+      "n_sheet": 50,
+      "n_tpts": 9
+    },
+    "build_mode": "fine"
+  },
+  "numerical_controls": {
+    "STAB_FREE": 0.2,
+    "T_DEMOULD": 0.01,
+    "T_FREE": 2400.0,
+    "separated_steps": [
+      "DEMOULD",
+      "FREECOOL",
+      "SETTLE"
+    ],
+    "sequence": [
+      "SEAT",
+      "HOLD",
+      "RELEASE",
+      "DEMOULD",
+      "FREECOOL",
+      "SETTLE"
+    ]
+  },
+  "reference_source_sha256": {
+    "PET80_elasticFoamEST.csv": "837a593c626ec49aa3a9dac14bb405c1fabfb4ec8b9df063e05ea143fa66bc3a",
+    "PET80_plasticFoamEST.csv": "f5f4267203a805fec0b5b24fa06ebceb424c59bc7c5bfd37f23c322ffa7d8a1d",
+    "die_family.json": "0872572e8bc7d631d4408cf03120fd6d954270df2fb5fb3e7daac0caa8f22605",
+    "family_database.csv": "d2562961eea6b8dd2fa651e2d044bde0f23b7f67d729f3482926f5d903fe8f71",
+    "thermoform_model_family.py": "405554a0bbfc03e2e731abe7c7fdeea29cf144f5a6ee667e7633692e91dea1e6"
+  },
+  "settings": {
+    "CP": 2450.0,
+    "CTE": 8e-05,
+    "FRICTION": 0.2,
+    "H_AIR": 10.0,
+    "K_TH": 0.032,
+    "PVAL": 50000.0,
+    "RHO": 80.0,
+    "T_AIR": 23.0,
+    "T_BLANKET": 0.02,
+    "T_DIE": 23.0,
+    "T_FORM": 60.0,
+    "T_FREE": 2400.0,
+    "T_HOLD": 300.0,
+    "T_SHEET0": 150.0
+  },
+  "source_sha256": {
+    "PET80_elasticFoamEST.csv": "837a593c626ec49aa3a9dac14bb405c1fabfb4ec8b9df063e05ea143fa66bc3a",
+    "PET80_plasticFoamEST.csv": "f5f4267203a805fec0b5b24fa06ebceb424c59bc7c5bfd37f23c322ffa7d8a1d",
+    "die_family.json": "0872572e8bc7d631d4408cf03120fd6d954270df2fb5fb3e7daac0caa8f22605",
+    "family_database.csv": "d2562961eea6b8dd2fa651e2d044bde0f23b7f67d729f3482926f5d903fe8f71",
+    "thermoform_model_family.py": "0934e2e8a8c4155fdc23dc4e7f77abe5219f5811da39b29370745d8210a31acd"
+  }
+}

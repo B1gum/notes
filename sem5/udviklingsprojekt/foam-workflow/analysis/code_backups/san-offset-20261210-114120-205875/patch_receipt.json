@@ -1,0 +1,19 @@
+{
+  "method": "SAN_110_2: 25\u201330.8% / 37\u201342% parallel fit; persistent force offset and cubic recovery",
+  "package": "/Users/noahhansen/Documents/foam-workflow/.venv/lib/python3.14/site-packages/foam_analysis",
+  "python": "/Users/noahhansen/Documents/foam-workflow/.venv/bin/python",
+  "files": {
+    "pipeline.py": {
+      "original_sha256": "7d4d492b1b360d36d5362339ca7138efec06dd917d8b560d3e9472be3e3bc379",
+      "patched_sha256": "accbbb2e8d386597bdf54b8b59af4d74ae5512874ccf0f8530c7810c0054a463"
+    },
+    "plotting.py": {
+      "original_sha256": "059a7d296bf89f711b4de4e12a5ce6bb567b33bb7594ebe2d5d593ff11c266ea",
+      "patched_sha256": "30e7942af38132a0335713715dcde519823d6c3881a79dbe7bd44d012c6c35ab"
+    },
+    "local_curve_repairs.py": {
+      "original_sha256": null,
+      "patched_sha256": "8320d8eef7fa4f06585ab92fb069ee3497fcf2061ebccb106b16246f9c16918f"
+    }
+  }
+}
